@@ -1,0 +1,33 @@
+{
+    "images": [
+        {
+            "id": 1,
+            "file_name": "Screenshot_2026-03-13_113509.png",
+            "width": 564,
+            "height": 458
+        }
+    ],
+    "annotations": [],
+    "categories": [
+        {
+            "id": 0,
+            "name": "person"
+        },
+        {
+            "id": 1,
+            "name": "car"
+        },
+        {
+            "id": 2,
+            "name": "dog"
+        },
+        {
+            "id": 3,
+            "name": "cat"
+        },
+        {
+            "id": 4,
+            "name": "helmet"
+        }
+    ]
+}

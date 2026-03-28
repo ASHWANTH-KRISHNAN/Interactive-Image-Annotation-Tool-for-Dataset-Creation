@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Image Annotation Tool</title>
+    <!-- Use dynamic url_for if flask loads it, otherwise relative -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Sidebar Navigation & Controls -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h2><i class="fa-solid fa-crop-simple"></i> Annotator Pro</h2>
+            </div>
+            
+            <div class="controls-section">
+                <h3><i class="fa-solid fa-upload"></i> Upload Image</h3>
+                <input type="file" id="imageUpload" accept="image/*" class="custom-file-input">
+                <p id="imageCounter" class="image-indicator">No images loaded</p>
+            </div>
+
+            <div class="controls-section">
+                <h3><i class="fa-solid fa-tags"></i> Labels</h3>
+                <select id="labelSelect" class="styled-select">
+                    <option value="person">Person</option>
+                    <option value="car">Car</option>
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                    <option value="helmet">Helmet</option>
+                </select>
+                <div class="add-label-group">
+                    <input type="text" id="customLabel" placeholder="Custom label..." class="styled-input">
+                    <button id="addLabelBtn" class="primary-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <h3><i class="fa-solid fa-list"></i> Annotations (<span id="annCount">0</span>)</h3>
+                <ul id="annotationList" class="annotation-list">
+                    <!-- Dynamic annotation items -->
+                </ul>
+            </div>
+
+            <div class="controls-section footer-actions">
+                <button id="saveBtn" class="success-btn"><i class="fa-solid fa-floppy-disk"></i> Save Current</button>
+                <div class="export-group">
+                    <button id="exportYoloBtn" class="outline-btn" title="Download YOLO TXT for current image"><i class="fa-solid fa-download"></i> YOLO</button>
+                    <button id="exportCocoBtn" class="outline-btn" title="Download complete COCO JSON"><i class="fa-solid fa-download"></i> COCO</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Drawing Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="header-left">
+                    <h1 class="project-title">Dataset Creation Session</h1>
+                    <p class="project-subtitle">Draw bounding boxes interactively around objects of interest</p>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button class="icon-btn" id="deleteBtn" title="Delete Selected (Del)"><i class="fa-solid fa-trash"></i></button>
+                    <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                </div>
+            </header>
+            
+            <div class="canvas-container" id="canvasContainer">
+                <!-- HTML5 Canvas Element -->
+                <canvas id="annotationCanvas"></canvas>
+            </div>
+            
+            <div class="workspace-footer">
+                <div class="shortcuts-info">
+                    <span><kbd>Click & Drag</kbd> Draw Box</span>
+                    <span><kbd>Select List Item</kbd> Highlight Box</span>
+                    <span><kbd>Del</kbd> Delete Box</span>
+                    <span><kbd>Ctrl+Z</kbd> Undo / <kbd>Ctrl+Y</kbd> Redo</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
